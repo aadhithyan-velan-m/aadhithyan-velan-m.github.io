@@ -12,11 +12,13 @@
     --rule:   #2b3136;   /* section dividers */
     --accent: #86c1a2;   /* links: chessboard green */
     --accent-soft: #1f2c26;
+    --card:   #1a1e21;   /* link-card background */
 
     --serif: "Newsreader", Georgia, "Times New Roman", serif;
     --sans:  "Atkinson Hyperlegible", -apple-system, "Segoe UI", sans-serif;
 
     --measure: 40rem;    /* ~70 characters per line */
+    --radius: 6px;
 }
 
 /* Optional light theme: add data-theme="light" to <html> to use it. */
@@ -29,6 +31,7 @@
     --rule:   #dde1e3;
     --accent: #2c6a4c;
     --accent-soft: #e3eee8;
+    --card:   #ffffff;
 }
 
 /* ======================= Base ======================= */
@@ -46,6 +49,8 @@ body {
 }
 
 p, ul, ol, h1, h2, h3, figure { margin: 0; }
+
+img, video { max-width: 100%; }
 
 a {
     color: var(--accent);
@@ -68,11 +73,21 @@ a:focus-visible {
 }
 
 /* ======================= Intro ======================= */
+/* Photo sits above your name on every screen size. */
 .intro-top {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 1.5rem;
+}
+
+.portrait {
+    display: block;
+    width: 7.5rem;
+    height: 7.5rem;
+    border-radius: var(--radius);
+    object-fit: cover;
+    background: var(--accent-soft);   /* shows until the photo loads */
 }
 
 .name {
@@ -95,15 +110,6 @@ a:focus-visible {
     border-radius: 1px;
 }
 
-.portrait {
-    flex: none;
-    width: 7.5rem;
-    height: 7.5rem;
-    border-radius: 6px;
-    object-fit: cover;
-    background: var(--accent-soft);
-}
-
 .role {
     margin-top: 0.9rem;
     color: var(--muted);
@@ -119,9 +125,7 @@ a:focus-visible {
     font-variation-settings: "opsz" 36;
 }
 
-.statement p {
-    margin-bottom: 1.2em;
-}
+.statement p + p { margin-top: 1.2em; }
 
 .status {
     margin-top: 1.1rem;
@@ -161,24 +165,36 @@ a:focus-visible {
 }
 
 /* ======================= News ======================= */
+/* Each item: thumbnail on the left, date and text on the right. */
 .news {
     list-style: none;
     padding: 0;
     display: grid;
-    gap: 0.55rem;
+    gap: 1.1rem;
 }
 .news li {
     display: grid;
-    grid-template-columns: 5.5rem 1fr;
-    gap: 1rem;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1.1rem;
+    align-items: start;
+}
+.news-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
 }
 .news time {
+    display: block;
     color: var(--muted);
+    font-size: 0.95rem;
     font-variant-numeric: tabular-nums;
 }
 
 /* ======================= Entries ======================= */
-.entry + .entry { margin-top: 2.25rem; }
+.entry + .entry { margin-top: 2.75rem; }
 
 .entry-head {
     display: flex;
@@ -206,7 +222,7 @@ a:focus-visible {
     margin-top: 0.1rem;
 }
 
-.entry > p:not(.where):not(.entry-links) { margin-top: 0.5rem; }
+.entry > p:not(.where) { margin-top: 0.5rem; }
 
 .lede { font-weight: 400; }
 
@@ -218,28 +234,80 @@ a:focus-visible {
 }
 .details li::marker { color: var(--muted); }
 
-.entry-links {
-    margin-top: 0.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.4rem;
-    font-weight: 700;
-}
-
-/* Optional GIF / image per entry */
-.entry-media {
-    margin-bottom: 0.9rem;
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--accent-soft);
-}
-.entry-media img {
+/* Image, GIF or video for a project or hobby.
+   Everything is shown at 16:9 and cropped to fit, so the page keeps one rhythm. */
+.entry-media { margin: 0 0 1rem; }
+.entry-media img,
+.entry-media video {
     display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+}
+.entry-media figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
 }
 
+/* ======================= Link cards (blog posts, Lichess) ======================= */
+.cards {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--card);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+.card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--accent-soft);
+}
+.card-body {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.75rem 0.9rem 0.9rem;
+}
+.card-kind {
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.card-title {
+    color: var(--accent);
+    font-weight: 700;
+    line-height: 1.35;
+}
+.card:hover .card-title { text-decoration: underline; text-underline-offset: 0.18em; }
+
+@media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+    .card:hover { transform: none; }
+}
+
+/* ======================= Interests ======================= */
 .outside { color: var(--ink); }
+.outside + .entry-media { margin-top: 1.25rem; }
 
 /* ======================= Footer ======================= */
 .foot {
@@ -255,7 +323,7 @@ a:focus-visible {
 }
 
 /* ======================= Laptops and desktops ======================= */
-/* Two columns: your name, status and links stay pinned on the left
+/* Two columns: your photo, name, status and links stay pinned on the left
    while the reader scrolls through the work on the right. */
 @media screen and (min-width: 64rem) {
     body { font-size: 1.125rem; }  /* 18px */
@@ -277,10 +345,7 @@ a:focus-visible {
         grid-row: 1 / span 30;   /* runs the full height of the right column */
     }
 
-    .intro-top {
-        flex-direction: column-reverse;
-        align-items: flex-start;
-    }
+    .portrait { width: 9rem; height: 9rem; }
 
     .about { margin-top: 0; }
 
@@ -291,33 +356,35 @@ a:focus-visible {
     .links {
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.75rem;
+        gap: 0.6rem;
     }
 
     .block { margin-top: 4rem; }
 
-    .news li { grid-template-columns: 6.5rem 1fr; }
+    .news li { grid-template-columns: 8.5rem 1fr; gap: 1.4rem; }
 }
 
 /* Pin the left column only when the screen is tall enough to show all of it. */
-@media screen and (min-width: 64rem) and (min-height: 40rem) {
+@media screen and (min-width: 64rem) and (min-height: 54rem) {
     .intro {
         position: sticky;
-        top: 6rem;
+        top: 3rem;
     }
 }
 
 /* ======================= Small screens ======================= */
 @media (max-width: 520px) {
     .page { padding-top: 3rem; }
-    .news li { grid-template-columns: 1fr; gap: 0; }
+    .portrait { width: 6rem; height: 6rem; }
+    .news li { grid-template-columns: 5rem 1fr; gap: 0.9rem; }
     .when { white-space: normal; }
-    .portrait { width: 5rem; height: 5rem; }
 }
 
 /* ======================= Print (for professors who print pages) ======================= */
 @media print {
-    :root { color-scheme: light; --paper: #fff; --ink: #000; --muted: #444; --rule: #ccc; --accent: #000; }
+    :root { color-scheme: light; --paper: #fff; --ink: #000; --muted: #444; --rule: #ccc; --accent: #000; --card: #fff; }
     .links .cv { background: none; color: #000; padding: 0; text-decoration: underline; }
     .page { padding: 0; }
+    .news-thumb, .entry-media, .card img { display: none; }
+    .news li { grid-template-columns: 1fr; }
 }
