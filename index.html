@@ -25,6 +25,8 @@
     <!-- ============ INTRO (left column on laptops, top on phones) ============ -->
     <header class="intro">
         <div class="intro-top">
+            <!-- Your photo: square, at least 400×400 px -->
+            <img class="portrait" src="assets/photo.jpg" alt="Aadhithyan Velan M" width="144" height="144">
             <div>
                 <h1 class="name">Aadhithyan Velan M</h1>
                 <p class="role">
@@ -33,20 +35,17 @@
                     <a href="https://agents-lab.org/">Prof. Stefano V. Albrecht</a>
                 </p>
             </div>
-            <!-- Optional photo: add assets/photo.jpg (square, ~400px) and uncomment.
-            <img class="portrait" src="assets/photo.jpg" alt="Your Name" width="120" height="120">
-            -->
         </div>
 
         <p class="status">I'm applying to PhD programs starting in 2027! Contact me if you like what you see on this page :) </p>
 
         <nav class="links" aria-label="Contact and profiles">
             <a class="cv" href="assets/resume.pdf">CV (PDF)</a>
-            <a href="mailto:aadhi.email@gmail.com">Email</a>
-            <a href="https://github.com/GallantGargoyle">GitHub</a>
-            <a href="https://diepjax.substack.com/">DiepJAX Blog</a>
-            <a href="https://knightmareprotocol.hashnode.dev/">Chess Agent Blog</a>
-            <a href="https://linkedin.com/in/aadhithyan-velan-m/">LinkedIn</a>
+            <a href="mailto:YOUR-EMAIL">Email</a>
+            <a href="https://github.com/YOUR-USERNAME">GitHub</a>
+            <a href="DIEPJAX-BLOG-URL">DiepJAX Blog</a>
+            <a href="CHESS-BLOG-URL">Chess Agent Blog</a>
+            <a href="https://linkedin.com/in/YOUR-USERNAME">LinkedIn</a>
         </nav>
     </header>
 
@@ -58,39 +57,49 @@
                 is this philosophy put into effect. It's a joy to watch my agents gradually learn, adapt, and improve
                 through experience.
             </p>
-    
+
             <p>
-                To this end, my latest project, DiepJAX, is a testbed for me to further explore what it truly means
+                To this end, my latest personal project, DiepJAX, is a testbed for me to further explore what it truly means
                 to create an agent that learns.
             </p>
-    
+
             <p>
                 The ultimate goal would be to create a generalized learning agent, i.e., one that can learn to play Doom and know
                 how to play Halo as a result. Making J.A.R.V.I.S along the way would be a nice touch! :P
             </p>
 
             <p>
-                Currently, I'm working on my thesis in Multi-Agent RL (the only thing better than RL) under the supervision of 
+                Currently, I'm working on my thesis in Multi-Agent RL (the only thing better than RL) under the supervision of
                 Prof. Stefano V. Albrecht, at NTU Singapore.
             </p>
         </div>
     </section>
 
     <!-- ============ NEWS (newest first; keep to 3–5 items) ============ -->
+    <!-- Thumbnails: any landscape image, shown cropped to 4:3 -->
     <section class="block" aria-labelledby="news-h">
         <h2 id="news-h">News</h2>
         <ol class="news">
             <li>
-                <time datetime="2026-10">Oct 2026</time>
-                <span>Started work on DiepJAX, a fast multi-agent RL environment in JAX.</span>
+                <img class="news-thumb" src="assets/news-diepjax.jpg" alt="" loading="lazy">
+                <div>
+                    <time datetime="2026-10">Oct 2026</time>
+                    <p>Started work on DiepJAX, a fast multi-agent RL environment in JAX.</p>
+                </div>
             </li>
             <li>
-                <time datetime="2026-07">Jul 2026</time>
-                <span>Joined Prof. Stefano V. Albrecht's group at NTU Singapore for my undergraduate thesis.</span>
+                <img class="news-thumb" src="assets/news-ntu.jpg" alt="" loading="lazy">
+                <div>
+                    <time datetime="2026-07">Jul 2026</time>
+                    <p>Joined Prof. Stefano V. Albrecht's group at NTU Singapore for my undergraduate thesis.</p>
+                </div>
             </li>
             <li>
-                <time datetime="2026-02">Feb 2026</time>
-                <span>Wrapped up Knightmare Protocol, my chess agent. (It's now live on Lichess!).</span>
+                <img class="news-thumb" src="assets/news-knightmare.jpg" alt="" loading="lazy">
+                <div>
+                    <time datetime="2026-02">Feb 2026</time>
+                    <p>Wrapped up Knightmare Protocol, my chess agent. (It's now live on Lichess!).</p>
+                </div>
             </li>
         </ol>
     </section>
@@ -117,7 +126,7 @@
                 <h3>Latent-space adversarial attacks</h3>
                 <p class="when">Aug – Dec 2025</p>
             </div>
-            <p class="where">Undergraduate researcher · BITS Pilani, advised by Prof. Aneesh Chivukula</p>
+            <p class="where">Undergraduate researcher · BITS Pilani, advised by Prof. A</p>
             <p>
                 Reproduced and evaluated VAE-based adversarial attacks on CNNs, benchmarked them
                 on MNIST and GTSRB, and explored quantum-behaved particle swarm optimization as an
@@ -127,15 +136,14 @@
     </section>
 
     <!-- ============ PROJECTS ============ -->
+    <!-- Project media: images, GIFs or videos, shown cropped to 16:9 -->
     <section class="block" aria-labelledby="projects-h">
         <h2 id="projects-h">Projects</h2>
 
         <article class="entry">
-            <!-- Optional: GIF of agents playing. Uncomment and add the file.
             <figure class="entry-media">
                 <img src="assets/diepjax.gif" alt="Agents competing in DiepJAX" loading="lazy">
             </figure>
-            -->
             <div class="entry-head">
                 <h3>DiepJAX</h3>
                 <p class="when">Oct 2026 – present</p>
@@ -145,15 +153,22 @@
                 for established and new MARL algorithms. I'm implementing core MARL algorithms from
                 scratch as baselines for research on open-ended learning.
             </p>
-            <p class="entry-links"><a href="https://diepjax.substack.com/">Click for awesome puns.</a></p>
+            <div class="cards">
+                <a class="card" href="DIEPJAX-BLOG-URL">
+                    <img src="assets/blog-diepjax.jpg" alt="" loading="lazy">
+                    <span class="card-body">
+                        <span class="card-kind">Blog</span>
+                        <span class="card-title">Click for awesome puns.</span>
+                    </span>
+                </a>
+                <!-- Second DiepJAX post: copy the card above and change the link, image and title. -->
+            </div>
         </article>
 
         <article class="entry">
-            <!-- Optional: a short looping GIF of the bot playing.
             <figure class="entry-media">
                 <img src="assets/knightmare.gif" alt="Knightmare Protocol playing a blitz game on Lichess" loading="lazy">
             </figure>
-            -->
             <div class="entry-head">
                 <h3>Knightmare Protocol</h3>
                 <p class="when">Jul 2025 – Feb 2026</p>
@@ -167,13 +182,28 @@
                 <li>Ran systematic experiments moving from offline supervised learning to online RL.</li>
                 <li>Designed a canonical board representation that removes perspective asymmetry and stabilises training.</li>
             </ul>
-            <p class="entry-links">
-                <a href="https://lichess.org/@/KnightmareProtocol">Face your worst Knightmare...</a>
-                <a href="https://knightmareprotocol.hashnode.dev/">...or check out my super funny and instructive blog.</a>
-            </p>
+            <div class="cards">
+                <a class="card" href="LICHESS-BOT-URL">
+                    <img src="assets/lichess.jpg" alt="" loading="lazy">
+                    <span class="card-body">
+                        <span class="card-kind">Play on Lichess</span>
+                        <span class="card-title">Face your worst Knightmare...</span>
+                    </span>
+                </a>
+                <a class="card" href="CHESS-BLOG-URL">
+                    <img src="assets/blog-knightmare.jpg" alt="" loading="lazy">
+                    <span class="card-body">
+                        <span class="card-kind">Blog</span>
+                        <span class="card-title">...or check out my super funny and instructive blog.</span>
+                    </span>
+                </a>
+            </div>
         </article>
 
         <article class="entry">
+            <figure class="entry-media">
+                <img src="assets/ecommerce.png" alt="Product attributes extracted from an e-commerce title" loading="lazy">
+            </figure>
             <div class="entry-head">
                 <h3>E-commerce attribute extraction</h3>
                 <p class="when">Aug – Dec 2025</p>
@@ -204,13 +234,43 @@
             Outside work, you can usually find me <s>perpetually</s> revising my fantasy novel.
             Or working on my 3D open-world RPG in Godot Engine, if the muses deem it so.
         </p>
+
+        <!-- Game clip: a short, silent .mp4 (H.264), ideally under 5 MB.
+             The poster image shows while it loads. -->
+        <figure class="entry-media">
+            <video src="assets/game.mp4" poster="assets/game-poster.jpg"
+                   autoplay muted loop playsinline preload="metadata"
+                   aria-label="Gameplay clip from a small game I made"></video>
+            <figcaption>A small game I made.</figcaption>
+        </figure>
+
+        <div class="cards">
+            <a class="card" href="AI-POST-URL">
+                <img src="assets/blog-ai.jpg" alt="" loading="lazy">
+                <span class="card-body">
+                    <span class="card-kind">Fiction</span>
+                    <span class="card-title">POST TITLE: a godlike AI from the future</span>
+                </span>
+            </a>
+        </div>
     </section>
 
     <footer class="foot">
         <p>&copy; 2026 Aadhithyan Velan M</p>
-        <p>Last updated November 2026</p>
+        <p>Last updated December 2026</p>
     </footer>
 
 </main>
+
+<!-- Visitors who ask their system to reduce motion get the game clip paused, with controls. -->
+<script>
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('video[autoplay]').forEach(function (v) {
+            v.removeAttribute('autoplay');
+            v.pause();
+            v.controls = true;
+        });
+    }
+</script>
 </body>
 </html>
