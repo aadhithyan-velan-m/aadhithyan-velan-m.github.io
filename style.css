@@ -178,6 +178,7 @@ a:focus-visible {
     gap: 1.1rem;
     align-items: start;
 }
+.news li > div { grid-column: 2; }
 .news-thumb {
     display: block;
     width: 100%;
@@ -387,4 +388,5 @@ a:focus-visible {
     .page { padding: 0; }
     .news-thumb, .entry-media, .card img { display: none; }
     .news li { grid-template-columns: 1fr; }
+    .news li > div { grid-column: 1; }
 }
